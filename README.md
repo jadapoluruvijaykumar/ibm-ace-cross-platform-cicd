@@ -85,7 +85,7 @@ ACE_VERIFY_DELAY_SECONDS=3
 4. In each GitHub Environment, create a secret named `ACE_ENV_FILE` containing the environment's `.env` properties.
 5. Push to `feature` / `feature/*` to deploy to development, or push to `main` to deploy to production.
 
-## Local Usage
+## For Local Usage
 
 Create a `.env` file in the project root (ignored by Git) and run individual stages from any OS:
 
