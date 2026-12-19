@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ComIbmCompute.msgnode="ComIbmCompute.msgnode" xmlns:ComIbmMSLMapping.msgnode="ComIbmMSLMapping.msgnode" xmlns:ComIbmWSInput.msgnode="ComIbmWSInput.msgnode" xmlns:ComIbmWSReply.msgnode="ComIbmWSReply.msgnode" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:eflow="http://www.ibm.com/wbi/2005/eflow" xmlns:utility="http://www.ibm.com/wbi/2005/eflow_utility" nsURI="SampleFlow.msgflow" nsPrefix="SampleFlow.msgflow">
+  <eClassifiers xmi:type="eflow:FCMComposite" name="FCMComposite_1" nodeLayoutStyle="RECTANGLE">
+    <eSuperTypes href="http://www.ibm.com/wbi/2005/eflow#//FCMBlock"/>
+    <eStructuralFeatures xmi:type="ecore:EAttribute" xmi:id="Property.message" name="message" lowerBound="1" defaultValueLiteral="Hello world!">
+      <eType xmi:type="ecore:EDataType" href="http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    </eStructuralFeatures>
+    <translation xmi:type="utility:TranslatableString" key="SampleFlow" bundleName="SampleFlow" pluginId="ace-sample-app"/>
+    <colorGraphic16 xmi:type="utility:GIFFileGraphic" resourceName="platform:/plugin/ace-sample-app/icons/full/obj16/SampleFlow.gif"/>
+    <colorGraphic32 xmi:type="utility:GIFFileGraphic" resourceName="platform:/plugin/ace-sample-app/icons/full/obj30/SampleFlow.gif"/>
+    <composition>
+      <nodes xmi:type="ComIbmMSLMapping.msgnode:FCMComposite_1" xmi:id="FCMComposite_1_5" location="380,143" mappingExpression="msl://{default}#MessageMapping">
+        <translation xmi:type="utility:ConstantString" string="Mapping"/>
+        <shortDescription xmi:type="utility:ConstantString" string="Input-output message mapping"/>
+      </nodes>
+      <nodes xmi:type="ComIbmWSInput.msgnode:FCMComposite_1" xmi:id="FCMComposite_1_6" location="32,32" URLSpecifier="/" messageDomainProperty="JSON" identityTokenLocation="$Environment.Variables.UserName">
+        <translation xmi:type="utility:ConstantString" string="HTTPInput"/>
+      </nodes>
+      <nodes xmi:type="ComIbmWSReply.msgnode:FCMComposite_1" xmi:id="FCMComposite_1_7" location="570,62">
+        <translation xmi:type="utility:ConstantString" string="HTTP Reply"/>
+      </nodes>
+      <nodes xmi:type="ComIbmCompute.msgnode:FCMComposite_1" xmi:id="FCMComposite_1_11" location="195,90" computeExpression="esql://routine/#SampleFlow_Compute.Main">
+        <translation xmi:type="utility:ConstantString" string="Compute"/>
+        <shortDescription xmi:type="utility:ConstantString" string="ESQL compute node"/>
+      </nodes>
+      <connections xmi:type="eflow:FCMConnection" xmi:id="FCMConnection_4" targetNode="FCMComposite_1_7" sourceNode="FCMComposite_1_5" sourceTerminalName="OutTerminal.out" targetTerminalName="InTerminal.in"/>
+      <connections xmi:type="eflow:FCMConnection" xmi:id="FCMConnection_7" targetNode="FCMComposite_1_11" sourceNode="FCMComposite_1_6" sourceTerminalName="OutTerminal.out" targetTerminalName="InTerminal.in"/>
+      <connections xmi:type="eflow:FCMConnection" xmi:id="FCMConnection_8" targetNode="FCMComposite_1_5" sourceNode="FCMComposite_1_11" sourceTerminalName="OutTerminal.out" targetTerminalName="InTerminal.in"/>
+    </composition>
+    <propertyOrganizer>
+      <propertyDescriptor groupName="Group.Environment" configurable="true" userDefined="true" describedAttribute="Property.message">
+        <propertyName xmi:type="utility:TranslatableString" key="Property.message" bundleName="SampleFlow" pluginId="ace-sample-app"/>
+      </propertyDescriptor>
+    </propertyOrganizer>
+    <stickyBoard>
+      <stickyNote location="34,216" association="FCMComposite_1_11">
+        <body xmi:type="utility:ConstantString" string="ESQL Node. Set&#xA;user defined properties as &#xA;environment variables to be &#xA;used later in the flow."/>
+      </stickyNote>
+      <stickyNote location="328,244" association="FCMComposite_1_5">
+        <body xmi:type="utility:ConstantString" string="Mapping node that maps &#xA;input fields to fields and adds &#xA;values in environment variable &#xA;to output message."/>
+      </stickyNote>
+    </stickyBoard>
+  </eClassifiers>
+</ecore:EPackage>

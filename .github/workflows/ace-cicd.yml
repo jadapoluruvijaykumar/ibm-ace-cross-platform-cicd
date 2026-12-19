@@ -1,0 +1,41 @@
+name: ACE package archive upload deploy verify
+on:
+  push:
+    branches:
+      - feature
+      - 'feature/**'
+      - main
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ace-${{ github.ref_name }}
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.ref_name == 'feature' || startsWith(github.ref_name, 'feature/') || github.ref_name == 'main'
+    runs-on: [self-hosted, ace]
+    environment: ${{ github.ref_name == 'main' && 'production' || 'development' }}
+    env:
+      ACE_ENV_CONTENT: ${{ secrets.ACE_ENV_FILE }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Package BAR
+        run: python scripts/ace_pipeline.py package
+      - name: Archive BAR file
+        run: python scripts/ace_pipeline.py archive
+      - name: Upload BAR file
+        uses: actions/upload-artifact@v4
+        with:
+          name: ace-${{ github.ref_slug }}-${{ github.sha }}
+          path: |
+            dist/*.bar
+            dist/*.json
+            dist/*.sha256
+          if-no-files-found: error
+          retention-days: 30
+      - name: Deploy BAR
+        run: python scripts/ace_pipeline.py deploy
+      - name: Verify application status
+        run: python scripts/ace_pipeline.py verify

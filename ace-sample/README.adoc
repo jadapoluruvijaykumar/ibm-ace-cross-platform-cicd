@@ -1,0 +1,5 @@
+= Sample message flow
+
+Sample project to be used with https://www.ibm.com/docs/en/app-connect/12.0?topic=overview-app-connect-enterprise-toolkit[ACE Toolkit].
+
+Based on https://github.com/ot4i/http-input-tutorial.
