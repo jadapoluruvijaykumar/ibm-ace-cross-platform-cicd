@@ -9,7 +9,7 @@ CREATE COMPUTE MODULE SampleFlow_Compute
 		-- set message variable as 'Message' environment variable
 		SET Environment.Variables.Message = message ;
 		CALL CopyMessageHeaders();
-		CALL CopyEntireMessage();
+		SET OutputRoot = InputRoot;
 		RETURN TRUE;
 	END;
 
@@ -21,9 +21,5 @@ CREATE COMPUTE MODULE SampleFlow_Compute
 			SET OutputRoot.*[I] = InputRoot.*[I];
 			SET I = I + 1;
 		END WHILE;
-	END;
-
-	CREATE PROCEDURE CopyEntireMessage() BEGIN
-		SET OutputRoot = InputRoot;
 	END;
 END MODULE;
