@@ -1,6 +1,6 @@
-# IBM ACE GitHub Actions CI/CD Pipeline
+# Cross-Platform IBM ACE CI/CD with GitHub Actions
 
-Platform-independent Python orchestration and GitHub Actions workflow for packaging, archiving, deploying, and verifying IBM App Connect Enterprise (ACE 12 / 13) applications using `ibmint` and the ACE Administration REST API.
+A Platform-independent Python orchestration and GitHub Actions workflow for packaging, archiving, deploying, and verifying IBM App Connect Enterprise (ACE 12 / 13) applications using `ibmint` and the ACE Administration REST API.
 
 ## Repository Structure
 
